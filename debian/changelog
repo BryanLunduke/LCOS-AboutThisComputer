@@ -1,3 +1,12 @@
+lunduke-about (1.1.0-2) unstable; urgency=medium
+
+  * Replace jagged LCOS outline icons with smooth re-renders (#65).
+    The 16, 48, 128, and 256 px hicolor icons and lcos-outline-256.png
+    are smooth color badges. The 32 px icon and lcos-outline-32.png stay
+    black and white, with antialiased edges.
+
+ -- Ted <ted@brushpad.local>  Wed, 02 Dec 2026 16:39:20 +0000
+
 lunduke-about (1.1.0-1) unstable; urgency=medium
 
   * Version bump for LCOS 1.1.0. Add Debbie to the Supporters list.
