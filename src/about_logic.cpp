@@ -1579,6 +1579,8 @@ std::vector<std::string> parse_supporter_entries(std::istream& in) {
       }
     }
     if (blank) continue;
+    // Section headings ("LCOS 1.0 Supporters") are not supporter names.
+    if (is_supporter_heading(line)) continue;
     entries.push_back(line);
   }
   return entries;
@@ -1763,6 +1765,101 @@ std::string about_theme_css(bool dark) {
   background-color: #46464d;
 }
 )CSS";
+}
+
+namespace {
+
+std::string trim_supporter_line(const std::string& line) {
+  std::size_t begin = 0;
+  std::size_t end = line.size();
+  while (begin < end && std::isspace(static_cast<unsigned char>(line[begin]))) ++begin;
+  while (end > begin && std::isspace(static_cast<unsigned char>(line[end - 1]))) --end;
+  return line.substr(begin, end - begin);
+}
+
+}  // namespace
+
+bool is_supporter_heading(const std::string& line) {
+  // "LCOS" <version> "Supporters", e.g. "LCOS 1.0 Supporters". The version is
+  // digits and dots, so an ordinary name can never be mistaken for a heading.
+  const std::string text = trim_supporter_line(line);
+  static const std::string prefix = "LCOS ";
+  static const std::string suffix = " Supporters";
+  if (text.size() <= prefix.size() + suffix.size()) return false;
+  if (text.compare(0, prefix.size(), prefix) != 0) return false;
+  if (text.compare(text.size() - suffix.size(), suffix.size(), suffix) != 0) return false;
+  const std::string version =
+      text.substr(prefix.size(), text.size() - prefix.size() - suffix.size());
+  if (version.empty() || version.front() == '.' || version.back() == '.') return false;
+  bool digit_seen = false;
+  char previous = '\0';
+  for (char c : version) {
+    if (c >= '0' && c <= '9') {
+      digit_seen = true;
+    } else if (c == '.') {
+      if (previous == '.') return false;
+    } else {
+      return false;
+    }
+    previous = c;
+  }
+  return digit_seen;
+}
+
+std::string format_supporters_display(std::istream& in) {
+  // Output lines: headings and blank lines as written, runs of names joined
+  // with comma-space (the wrapped paragraph the header has always shown).
+  std::vector<std::string> out_lines;
+  std::vector<std::string> names;
+  auto flush_names = [&]() {
+    if (names.empty()) return;
+    out_lines.push_back(join_supporter_entries(names));
+    names.clear();
+  };
+  std::string line;
+  while (std::getline(in, line)) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    if (!line.empty() && line[0] == '#') continue;
+    const std::string text = trim_supporter_line(line);
+    if (text.empty()) {
+      flush_names();
+      out_lines.push_back(std::string());
+      continue;
+    }
+    if (is_supporter_heading(text)) {
+      flush_names();
+      out_lines.push_back(text);
+      continue;
+    }
+    names.push_back(line);
+  }
+  flush_names();
+  // Drop blank lines at the very start or end; they would only add empty
+  // space above the first heading or below the last line.
+  while (!out_lines.empty() && out_lines.front().empty()) out_lines.erase(out_lines.begin());
+  while (!out_lines.empty() && out_lines.back().empty()) out_lines.pop_back();
+
+  std::string text;
+  for (std::size_t i = 0; i < out_lines.size(); ++i) {
+    if (i > 0) text += '\n';
+    text += out_lines[i];
+  }
+  return text;
+}
+
+std::string builtin_supporters_display() {
+  std::string file =
+      "LCOS 1.0 Supporters\n"
+      "\n";
+  for (const std::string& name : builtin_supporter_entries()) {
+    file += name;
+    file += '\n';
+  }
+  file +=
+      "\n"
+      "LCOS 1.1 Supporters\n";
+  std::istringstream in(file);
+  return format_supporters_display(in);
 }
 
 }  // namespace lundukeabout

@@ -941,14 +941,24 @@ void MainWindow::load_supporters() {
   // One entry per non-empty line. Join with comma-space so the header reads
   // "Fuzzy", Steven P., Chris Hammond — including whatever punctuation the
   // line already has (Fuzzy stays quoted).
+  // Headings ("LCOS 1.0 Supporters") and blank lines in the file are kept in
+  // the drawn text; names between them are joined with comma-space.
   std::string path = find_data_file("supporters.txt");
-  std::vector<std::string> entries;
+  std::string text;
   if (!path.empty()) {
     std::ifstream in(path);
-    if (in) entries = parse_supporter_entries(in);
+    if (in) {
+      std::stringstream buffer;
+      buffer << in.rdbuf();
+      std::istringstream names_in(buffer.str());
+      if (!parse_supporter_entries(names_in).empty()) {
+        std::istringstream display_in(buffer.str());
+        text = format_supporters_display(display_in);
+      }
+    }
   }
-  if (entries.empty()) entries = builtin_supporter_entries();
-  supporters_names_view_.set_text(join_supporter_entries(entries));
+  if (text.empty()) text = builtin_supporters_display();
+  supporters_names_view_.set_text(text);
 }
 
 void MainWindow::update_ram_bar() {

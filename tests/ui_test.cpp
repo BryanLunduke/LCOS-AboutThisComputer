@@ -823,17 +823,46 @@ void test_window_layout() {
         "WhiteWave",
     };
     std::vector<std::string> shown_entries;
-    std::string current;
-    for (size_t i = 0; i < shown.size(); ++i) {
-      if (i + 1 < shown.size() && shown[i] == ',' && shown[i + 1] == ' ') {
-        shown_entries.push_back(current);
-        current.clear();
-        ++i;
-        continue;
+    // The drawn text has heading lines and blank lines around the names.
+    // Check that layout, then collect the names from the name lines only.
+    {
+      std::vector<std::string> lines;
+      std::string line;
+      for (char c : shown) {
+        if (c == '\n') {
+          lines.push_back(line);
+          line.clear();
+        } else {
+          line.push_back(c);
+        }
       }
-      current.push_back(shown[i]);
+      lines.push_back(line);
+      CHECK(lines.size() == 5);
+      if (lines.size() == 5) {
+        CHECK(lines[0] == "LCOS 1.0 Supporters");
+        CHECK(lines[1].empty());
+        CHECK(!lines[2].empty() && !lundukeabout::is_supporter_heading(lines[2]));
+        CHECK(lines[3].empty());
+        CHECK(lines[4] == "LCOS 1.1 Supporters");
+      }
+      CHECK(shown == lundukeabout::builtin_supporters_display());
     }
-    shown_entries.push_back(current);
+    std::istringstream shown_lines(shown);
+    std::string shown_line;
+    while (std::getline(shown_lines, shown_line)) {
+      if (shown_line.empty() || lundukeabout::is_supporter_heading(shown_line)) continue;
+      std::string current;
+      for (size_t i = 0; i < shown_line.size(); ++i) {
+        if (i + 1 < shown_line.size() && shown_line[i] == ',' && shown_line[i + 1] == ' ') {
+          shown_entries.push_back(current);
+          current.clear();
+          ++i;
+          continue;
+        }
+        current.push_back(shown_line[i]);
+      }
+      shown_entries.push_back(current);
+    }
     constexpr std::size_t kCount = 73;
     CHECK(shown_entries.size() == kCount);
     CHECK(shown_entries.size() >= 3);
@@ -912,7 +941,7 @@ void test_window_layout() {
     CHECK(shown_entries[37] == "SkibidiOhio67");
     CHECK(shown_entries[38] == "Darko Kernytsky");
     CHECK(shown_entries == expected);
-    CHECK(shown ==
+    CHECK(lundukeabout::join_supporter_entries(shown_entries) ==
           "\"Fuzzy\", Debbie, Jon Darrow, Steve Rockefeller, Steven P., Chris Hammond, "
           "Mike Beasley, Christian Inci, Jack Beckman, Jesse Buschhaus, Bob Lorna, "
           "Barble Bapkins, "

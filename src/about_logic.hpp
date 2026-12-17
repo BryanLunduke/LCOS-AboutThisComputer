@@ -514,6 +514,21 @@ std::string join_supporter_entries(const std::vector<std::string>& entries);
 // Used when supporters.txt is missing or empty. Must match data/supporters.txt.
 std::vector<std::string> builtin_supporter_entries();
 
+// A section heading line such as "LCOS 1.0 Supporters" or
+// "LCOS 1.1 Supporters": "LCOS", a dotted version number, "Supporters".
+// Surrounding whitespace is ignored. Headings are not supporter entries.
+bool is_supporter_heading(const std::string& line);
+
+// The text the About header draws, keeping the file's layout: each heading
+// on its own line, each blank line kept as a blank line, and each run of
+// names between them joined with comma-space. Comments are dropped and
+// blank lines at the very start or end are dropped.
+std::string format_supporters_display(std::istream& in);
+
+// Display text used when supporters.txt is missing or has no names. Must
+// match the layout of data/supporters.txt.
+std::string builtin_supporters_display();
+
 // A-1 (round 11): colours for the parts this app paints itself (app list,
 // RAM bar). The window chrome already follows the theme; these follow
 // whether the theme is dark, judged from its background colour.
