@@ -1,6 +1,11 @@
 # About This Computer Supporters block.
 # One entry per non-empty line. Lines starting with # are ignored.
-# The About window joins entries with a comma and a space.
+# A line like "LCOS 1.1 Supporters" is a section heading: it is shown on its
+# own line, and blank lines are kept as blank lines. The About window joins
+# the names between headings with a comma and a space.
+# New supporters go after the last heading ("LCOS 1.1 Supporters").
+LCOS 1.0 Supporters
+
 "Fuzzy"
 Debbie
 Jon Darrow
@@ -74,3 +79,5 @@ Roger Austin
 Anton Schenker
 GuessEye
 WhiteWave
+
+LCOS 1.1 Supporters

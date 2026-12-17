@@ -187,6 +187,85 @@ bool tcp_port_accepts(int port) {
 
 }  // namespace
 
+// Supporters headings: "LCOS <version> Supporters" lines and blank lines are
+// layout, not supporter entries.
+static void test_supporters_headings() {
+  CHECK(lundukeabout::is_supporter_heading("LCOS 1.0 Supporters"));
+  CHECK(lundukeabout::is_supporter_heading("LCOS 1.1 Supporters"));
+  CHECK(lundukeabout::is_supporter_heading("  LCOS 1.2 Supporters  "));
+  CHECK(lundukeabout::is_supporter_heading("LCOS 2 Supporters"));
+  CHECK(!lundukeabout::is_supporter_heading("WhiteWave"));
+  CHECK(!lundukeabout::is_supporter_heading("LCOS Supporters"));
+  CHECK(!lundukeabout::is_supporter_heading("LCOS 1. Supporters"));
+  CHECK(!lundukeabout::is_supporter_heading("LCOS 1..0 Supporters"));
+  CHECK(!lundukeabout::is_supporter_heading("LCOS 1.0 Supporters Club"));
+  CHECK(!lundukeabout::is_supporter_heading("lcos 1.0 Supporters"));
+
+  const std::string file =
+      "# comment\n"
+      "LCOS 1.0 Supporters\n"
+      "\n"
+      "\"Fuzzy\"\n"
+      "Debbie\n"
+      "WhiteWave\n"
+      "\n"
+      "LCOS 1.1 Supporters\n";
+  {
+    std::istringstream in(file);
+    const auto entries = lundukeabout::parse_supporter_entries(in);
+    CHECK(entries.size() == 3);
+    if (entries.size() == 3) {
+      CHECK(entries[0] == "\"Fuzzy\"");
+      CHECK(entries[2] == "WhiteWave");
+    }
+  }
+  {
+    std::istringstream in(file);
+    CHECK(lundukeabout::format_supporters_display(in) ==
+          "LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, WhiteWave\n\nLCOS 1.1 Supporters");
+  }
+  // Names added after the 1.1 heading start their own comma-joined block on
+  // the next line; with a blank line after the heading, the blank is kept.
+  {
+    std::istringstream in(file + "New Person\nAnother One\n");
+    CHECK(lundukeabout::format_supporters_display(in) ==
+          "LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, WhiteWave\n\nLCOS 1.1 Supporters\n"
+          "New Person, Another One");
+  }
+  {
+    std::istringstream in(file + "\nNew Person\n");
+    CHECK(lundukeabout::format_supporters_display(in) ==
+          "LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, WhiteWave\n\nLCOS 1.1 Supporters\n"
+          "\nNew Person");
+  }
+  // A file with no headings still reads as the plain comma-joined list.
+  {
+    std::istringstream in("A\nB\n");
+    CHECK(lundukeabout::format_supporters_display(in) == "A, B");
+  }
+  // The built-in fallback has the same layout as data/supporters.txt.
+  {
+    const std::string display = lundukeabout::builtin_supporters_display();
+    CHECK(display.rfind("LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, ", 0) == 0);
+    const std::string tail = "\n\nLCOS 1.1 Supporters";
+    CHECK(display.size() > tail.size() &&
+          display.compare(display.size() - tail.size(), tail.size(), tail) == 0);
+    std::string path;
+    if (const char* env = std::getenv("LUNDUKE_SUPPORTERS_TXT")) path = env;
+    if (path.empty()) {
+      const std::string here = __FILE__;
+      const auto slash = here.find_last_of("/\\");
+      const std::string dir = slash == std::string::npos ? std::string(".") : here.substr(0, slash);
+      path = dir + "/../data/supporters.txt";
+    }
+    {
+      std::ifstream f(path);
+      CHECK(static_cast<bool>(f));
+      CHECK(lundukeabout::format_supporters_display(f) == display);
+    }
+  }
+}
+
 int main() {
   using namespace lundukeabout;
 
@@ -2656,6 +2735,8 @@ int main() {
       ::rmdir(d.c_str());
     }
   }
+
+  test_supporters_headings();
 
   if (g_failures != 0) {
     std::cerr << g_failures << " failure(s)\n";
