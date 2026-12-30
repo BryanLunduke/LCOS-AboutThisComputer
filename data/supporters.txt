@@ -81,3 +81,7 @@ GuessEye
 WhiteWave
 
 LCOS 1.1 Supporters
+
+David Rioux
+DaGr
+Mike Manfredi
