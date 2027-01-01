@@ -1682,6 +1682,9 @@ std::vector<std::string> builtin_supporter_entries() {
       "Killer_Whale",
       "ChrisInVA26",
       "2DMP3",
+      "Anonymous",
+      "Iggy B.",
+      "Jeff Carlton",
   };
 }
 

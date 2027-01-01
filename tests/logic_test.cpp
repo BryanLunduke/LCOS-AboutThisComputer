@@ -247,7 +247,7 @@ static void test_supporters_headings() {
   {
     const std::string display = lundukeabout::builtin_supporters_display();
     CHECK(display.rfind("LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, ", 0) == 0);
-    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\nDavid Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3";
+    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\nDavid Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton";
     CHECK(display.size() > tail.size() &&
           display.compare(display.size() - tail.size(), tail.size(), tail) == 0);
     std::string path;
@@ -2314,6 +2314,7 @@ int main() {
   // Eight more LCOS 1.1 supporters follow, from M. James to ChrisInVA26
   // (84 entries).
   // 2DMP3 is then added as the 12th LCOS 1.1 supporter (85 entries).
+  // Anonymous, Iggy B. and Jeff Carlton follow (88 entries).
   // The file and the built-in fallback stay the same list.
   {
     const std::vector<std::string> expected = {
@@ -2402,8 +2403,11 @@ int main() {
         "Killer_Whale",
         "ChrisInVA26",
         "2DMP3",
+        "Anonymous",
+        "Iggy B.",
+        "Jeff Carlton",
     };
-    constexpr std::size_t kCount = 85;
+    constexpr std::size_t kCount = 88;
     std::string path;
     if (const char* env = std::getenv("LUNDUKE_SUPPORTERS_TXT")) path = env;
     if (path.empty()) {
@@ -2494,7 +2498,10 @@ int main() {
     CHECK(entries[82] == "Killer_Whale");
     CHECK(entries[83] == "ChrisInVA26");
     CHECK(entries[84] == "2DMP3");
-    CHECK(entries.back() == "2DMP3");
+    CHECK(entries[85] == "Anonymous");
+    CHECK(entries[86] == "Iggy B.");
+    CHECK(entries[87] == "Jeff Carlton");
+    CHECK(entries.back() == "Jeff Carlton");
     CHECK(entries[6] == "Mike Beasley");
     CHECK(entries[7] == "Christian Inci");
     CHECK(entries[8] == "Jack Beckman");
@@ -2525,7 +2532,7 @@ int main() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3");
+          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton");
   }
 
   // Round 7: desktop Name, prettified class, row-tree rollup, refresh pace.
