@@ -732,7 +732,8 @@ void test_window_layout() {
   // Monson, b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby
   // Roth, wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton
   // Schenker, GuessEye, WhiteWave.
-  // LCOS 1.1 Supporters: David Rioux, DaGr, Mike Manfredi.
+  // LCOS 1.1 Supporters: David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave,
+  // BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26.
   // Since Richard Mead the list wraps past six lines, so the names roll up
   // like movie credits through the six-line area 0.9.6-3 had, inside the
   // same 520×360 window.
@@ -825,6 +826,14 @@ void test_window_layout() {
         "David Rioux",
         "DaGr",
         "Mike Manfredi",
+        "M. James",
+        "Tony Dip",
+        "DebugDave",
+        "BMay.first",
+        "Kenny B.",
+        "Ryan Dunson",
+        "Killer_Whale",
+        "ChrisInVA26",
     };
     std::vector<std::string> shown_entries;
     // The drawn text has heading lines and blank lines around the names.
@@ -849,7 +858,7 @@ void test_window_layout() {
         CHECK(lines[3].empty());
         CHECK(lines[4] == "LCOS 1.1 Supporters");
         CHECK(lines[5].empty());
-        CHECK(lines[6] == "David Rioux, DaGr, Mike Manfredi");
+        CHECK(lines[6] == "David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26");
       }
       CHECK(shown == lundukeabout::builtin_supporters_display());
     }
@@ -869,7 +878,7 @@ void test_window_layout() {
       }
       shown_entries.push_back(current);
     }
-    constexpr std::size_t kCount = 76;
+    constexpr std::size_t kCount = 84;
     CHECK(shown_entries.size() == kCount);
     CHECK(shown_entries.size() >= 3);
     CHECK(shown_entries[0] == "\"Fuzzy\"");
@@ -939,7 +948,15 @@ void test_window_layout() {
     CHECK(shown_entries[73] == "David Rioux");
     CHECK(shown_entries[74] == "DaGr");
     CHECK(shown_entries[75] == "Mike Manfredi");
-    CHECK(shown_entries.back() == "Mike Manfredi");
+    CHECK(shown_entries[76] == "M. James");
+    CHECK(shown_entries[77] == "Tony Dip");
+    CHECK(shown_entries[78] == "DebugDave");
+    CHECK(shown_entries[79] == "BMay.first");
+    CHECK(shown_entries[80] == "Kenny B.");
+    CHECK(shown_entries[81] == "Ryan Dunson");
+    CHECK(shown_entries[82] == "Killer_Whale");
+    CHECK(shown_entries[83] == "ChrisInVA26");
+    CHECK(shown_entries.back() == "ChrisInVA26");
     CHECK(shown_entries[6] == "Mike Beasley");
     CHECK(shown_entries[7] == "Christian Inci");
     CHECK(shown_entries[8] == "Jack Beckman");
@@ -969,7 +986,7 @@ void test_window_layout() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi");
+          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26");
 
     const int content_h = names->wrapped_content_height();
     const int view_h = names->get_allocated_height();

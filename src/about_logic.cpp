@@ -1673,6 +1673,14 @@ std::vector<std::string> builtin_supporter_entries() {
       "David Rioux",
       "DaGr",
       "Mike Manfredi",
+      "M. James",
+      "Tony Dip",
+      "DebugDave",
+      "BMay.first",
+      "Kenny B.",
+      "Ryan Dunson",
+      "Killer_Whale",
+      "ChrisInVA26",
   };
 }
 
