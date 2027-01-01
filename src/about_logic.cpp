@@ -1681,6 +1681,7 @@ std::vector<std::string> builtin_supporter_entries() {
       "Ryan Dunson",
       "Killer_Whale",
       "ChrisInVA26",
+      "2DMP3",
   };
 }
 

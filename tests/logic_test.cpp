@@ -247,7 +247,7 @@ static void test_supporters_headings() {
   {
     const std::string display = lundukeabout::builtin_supporters_display();
     CHECK(display.rfind("LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, ", 0) == 0);
-    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\nDavid Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26";
+    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\nDavid Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3";
     CHECK(display.size() > tail.size() &&
           display.compare(display.size() - tail.size(), tail.size(), tail) == 0);
     std::string path;
@@ -2313,6 +2313,7 @@ int main() {
   // (76 entries).
   // Eight more LCOS 1.1 supporters follow, from M. James to ChrisInVA26
   // (84 entries).
+  // 2DMP3 is then added as the 12th LCOS 1.1 supporter (85 entries).
   // The file and the built-in fallback stay the same list.
   {
     const std::vector<std::string> expected = {
@@ -2400,8 +2401,9 @@ int main() {
         "Ryan Dunson",
         "Killer_Whale",
         "ChrisInVA26",
+        "2DMP3",
     };
-    constexpr std::size_t kCount = 84;
+    constexpr std::size_t kCount = 85;
     std::string path;
     if (const char* env = std::getenv("LUNDUKE_SUPPORTERS_TXT")) path = env;
     if (path.empty()) {
@@ -2491,7 +2493,8 @@ int main() {
     CHECK(entries[81] == "Ryan Dunson");
     CHECK(entries[82] == "Killer_Whale");
     CHECK(entries[83] == "ChrisInVA26");
-    CHECK(entries.back() == "ChrisInVA26");
+    CHECK(entries[84] == "2DMP3");
+    CHECK(entries.back() == "2DMP3");
     CHECK(entries[6] == "Mike Beasley");
     CHECK(entries[7] == "Christian Inci");
     CHECK(entries[8] == "Jack Beckman");
@@ -2522,7 +2525,7 @@ int main() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26");
+          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3");
   }
 
   // Round 7: desktop Name, prettified class, row-tree rollup, refresh pace.
