@@ -247,7 +247,7 @@ static void test_supporters_headings() {
   {
     const std::string display = lundukeabout::builtin_supporters_display();
     CHECK(display.rfind("LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, ", 0) == 0);
-    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\n\"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.";
+    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\n\"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S., OAPPR, Joseph Verkin, Jeff, nullman, Shannon Riojas, mcflym, Terrence de Kat, RussWill, Ludwig, Steven S.";
     CHECK(display.size() > tail.size() &&
           display.compare(display.size() - tail.size(), tail.size(), tail) == 0);
     std::string path;
@@ -2318,6 +2318,7 @@ int main() {
   // M. E. and Andrew S. follow (90 entries).
   // "Fuzzy" (with literal quotes) and Debbie are then put at the start of
   // the LCOS 1.1 supporters as well (92 entries).
+  // Ten more LCOS 1.1 supporters follow, from OAPPR to Steven S. (102 entries).
   // The file and the built-in fallback stay the same list.
   {
     const std::vector<std::string> expected = {
@@ -2413,8 +2414,18 @@ int main() {
         "Jeff Carlton",
         "M. E.",
         "Andrew S.",
+        "OAPPR",
+        "Joseph Verkin",
+        "Jeff",
+        "nullman",
+        "Shannon Riojas",
+        "mcflym",
+        "Terrence de Kat",
+        "RussWill",
+        "Ludwig",
+        "Steven S.",
     };
-    constexpr std::size_t kCount = 92;
+    constexpr std::size_t kCount = 102;
     std::string path;
     if (const char* env = std::getenv("LUNDUKE_SUPPORTERS_TXT")) path = env;
     if (path.empty()) {
@@ -2513,7 +2524,17 @@ int main() {
     CHECK(entries[89] == "Jeff Carlton");
     CHECK(entries[90] == "M. E.");
     CHECK(entries[91] == "Andrew S.");
-    CHECK(entries.back() == "Andrew S.");
+    CHECK(entries[92] == "OAPPR");
+    CHECK(entries[93] == "Joseph Verkin");
+    CHECK(entries[94] == "Jeff");
+    CHECK(entries[95] == "nullman");
+    CHECK(entries[96] == "Shannon Riojas");
+    CHECK(entries[97] == "mcflym");
+    CHECK(entries[98] == "Terrence de Kat");
+    CHECK(entries[99] == "RussWill");
+    CHECK(entries[100] == "Ludwig");
+    CHECK(entries[101] == "Steven S.");
+    CHECK(entries.back() == "Steven S.");
     CHECK(entries[6] == "Mike Beasley");
     CHECK(entries[7] == "Christian Inci");
     CHECK(entries[8] == "Jack Beckman");
@@ -2544,7 +2565,7 @@ int main() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, \"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
+          "GuessEye, WhiteWave, \"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S., OAPPR, Joseph Verkin, Jeff, nullman, Shannon Riojas, mcflym, Terrence de Kat, RussWill, Ludwig, Steven S.");
   }
 
   // Round 7: desktop Name, prettified class, row-tree rollup, refresh pace.
