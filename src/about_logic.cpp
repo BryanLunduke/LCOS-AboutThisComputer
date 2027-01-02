@@ -1689,6 +1689,16 @@ std::vector<std::string> builtin_supporter_entries() {
       "Jeff Carlton",
       "M. E.",
       "Andrew S.",
+      "OAPPR",
+      "Joseph Verkin",
+      "Jeff",
+      "nullman",
+      "Shannon Riojas",
+      "mcflym",
+      "Terrence de Kat",
+      "RussWill",
+      "Ludwig",
+      "Steven S.",
   };
 }
 

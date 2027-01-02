@@ -1,3 +1,12 @@
+lunduke-about (1.1.0-5) unstable; urgency=medium
+
+  * Supporters list: add 10 more LCOS 1.1 supporters (29 in total under LCOS
+    1.1): OAPPR, Joseph Verkin, Jeff, nullman, Shannon Riojas, mcflym,
+    Terrence de Kat, RussWill, Ludwig, Steven S.
+    Updated data/supporters.txt and the built-in fallback (102 entries).
+
+ -- Lunduke Journal <bryan@lunduke.com>  Fri, 01 Jan 2027 21:25:09 -0600
+
 lunduke-about (1.1.0-4) unstable; urgency=medium
 
   * Supporters list: add 19 LCOS 1.1 supporters under the "LCOS 1.1
