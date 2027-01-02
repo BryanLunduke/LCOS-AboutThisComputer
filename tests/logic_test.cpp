@@ -247,7 +247,7 @@ static void test_supporters_headings() {
   {
     const std::string display = lundukeabout::builtin_supporters_display();
     CHECK(display.rfind("LCOS 1.0 Supporters\n\n\"Fuzzy\", Debbie, ", 0) == 0);
-    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\nDavid Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.";
+    const std::string tail = "WhiteWave\n\nLCOS 1.1 Supporters\n\n\"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.";
     CHECK(display.size() > tail.size() &&
           display.compare(display.size() - tail.size(), tail.size(), tail) == 0);
     std::string path;
@@ -2316,6 +2316,8 @@ int main() {
   // 2DMP3 is then added as the 12th LCOS 1.1 supporter (85 entries).
   // Anonymous, Iggy B. and Jeff Carlton follow (88 entries).
   // M. E. and Andrew S. follow (90 entries).
+  // "Fuzzy" (with literal quotes) and Debbie are then put at the start of
+  // the LCOS 1.1 supporters as well (92 entries).
   // The file and the built-in fallback stay the same list.
   {
     const std::vector<std::string> expected = {
@@ -2392,6 +2394,8 @@ int main() {
         "Anton Schenker",
         "GuessEye",
         "WhiteWave",
+        "\"Fuzzy\"",
+        "Debbie",
         "David Rioux",
         "DaGr",
         "Mike Manfredi",
@@ -2410,7 +2414,7 @@ int main() {
         "M. E.",
         "Andrew S.",
     };
-    constexpr std::size_t kCount = 90;
+    constexpr std::size_t kCount = 92;
     std::string path;
     if (const char* env = std::getenv("LUNDUKE_SUPPORTERS_TXT")) path = env;
     if (path.empty()) {
@@ -2489,23 +2493,26 @@ int main() {
     CHECK(entries[70] == "Anton Schenker");
     CHECK(entries[71] == "GuessEye");
     CHECK(entries[72] == "WhiteWave");
-    CHECK(entries[73] == "David Rioux");
-    CHECK(entries[74] == "DaGr");
-    CHECK(entries[75] == "Mike Manfredi");
-    CHECK(entries[76] == "M. James");
-    CHECK(entries[77] == "Tony Dip");
-    CHECK(entries[78] == "DebugDave");
-    CHECK(entries[79] == "BMay.first");
-    CHECK(entries[80] == "Kenny B.");
-    CHECK(entries[81] == "Ryan Dunson");
-    CHECK(entries[82] == "Killer_Whale");
-    CHECK(entries[83] == "ChrisInVA26");
-    CHECK(entries[84] == "2DMP3");
-    CHECK(entries[85] == "Anonymous");
-    CHECK(entries[86] == "Iggy B.");
-    CHECK(entries[87] == "Jeff Carlton");
-    CHECK(entries[88] == "M. E.");
-    CHECK(entries[89] == "Andrew S.");
+    CHECK(entries[73] == "\"Fuzzy\"");
+    CHECK(entries[73] == entries[0]);
+    CHECK(entries[74] == "Debbie");
+    CHECK(entries[75] == "David Rioux");
+    CHECK(entries[76] == "DaGr");
+    CHECK(entries[77] == "Mike Manfredi");
+    CHECK(entries[78] == "M. James");
+    CHECK(entries[79] == "Tony Dip");
+    CHECK(entries[80] == "DebugDave");
+    CHECK(entries[81] == "BMay.first");
+    CHECK(entries[82] == "Kenny B.");
+    CHECK(entries[83] == "Ryan Dunson");
+    CHECK(entries[84] == "Killer_Whale");
+    CHECK(entries[85] == "ChrisInVA26");
+    CHECK(entries[86] == "2DMP3");
+    CHECK(entries[87] == "Anonymous");
+    CHECK(entries[88] == "Iggy B.");
+    CHECK(entries[89] == "Jeff Carlton");
+    CHECK(entries[90] == "M. E.");
+    CHECK(entries[91] == "Andrew S.");
     CHECK(entries.back() == "Andrew S.");
     CHECK(entries[6] == "Mike Beasley");
     CHECK(entries[7] == "Christian Inci");
@@ -2537,7 +2544,7 @@ int main() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
+          "GuessEye, WhiteWave, \"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
   }
 
   // Round 7: desktop Name, prettified class, row-tree rollup, refresh pace.

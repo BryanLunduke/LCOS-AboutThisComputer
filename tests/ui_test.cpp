@@ -732,7 +732,7 @@ void test_window_layout() {
   // Monson, b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby
   // Roth, wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton
   // Schenker, GuessEye, WhiteWave.
-  // LCOS 1.1 Supporters: David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave,
+  // LCOS 1.1 Supporters: "Fuzzy", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave,
   // BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3,
   // Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.
   // Since Richard Mead the list wraps past six lines, so the names roll up
@@ -824,6 +824,8 @@ void test_window_layout() {
         "Anton Schenker",
         "GuessEye",
         "WhiteWave",
+        "\"Fuzzy\"",
+        "Debbie",
         "David Rioux",
         "DaGr",
         "Mike Manfredi",
@@ -865,7 +867,7 @@ void test_window_layout() {
         CHECK(lines[3].empty());
         CHECK(lines[4] == "LCOS 1.1 Supporters");
         CHECK(lines[5].empty());
-        CHECK(lines[6] == "David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
+        CHECK(lines[6] == "\"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
       }
       CHECK(shown == lundukeabout::builtin_supporters_display());
     }
@@ -885,7 +887,7 @@ void test_window_layout() {
       }
       shown_entries.push_back(current);
     }
-    constexpr std::size_t kCount = 90;
+    constexpr std::size_t kCount = 92;
     CHECK(shown_entries.size() == kCount);
     CHECK(shown_entries.size() >= 3);
     CHECK(shown_entries[0] == "\"Fuzzy\"");
@@ -952,23 +954,26 @@ void test_window_layout() {
     CHECK(shown_entries[70] == "Anton Schenker");
     CHECK(shown_entries[71] == "GuessEye");
     CHECK(shown_entries[72] == "WhiteWave");
-    CHECK(shown_entries[73] == "David Rioux");
-    CHECK(shown_entries[74] == "DaGr");
-    CHECK(shown_entries[75] == "Mike Manfredi");
-    CHECK(shown_entries[76] == "M. James");
-    CHECK(shown_entries[77] == "Tony Dip");
-    CHECK(shown_entries[78] == "DebugDave");
-    CHECK(shown_entries[79] == "BMay.first");
-    CHECK(shown_entries[80] == "Kenny B.");
-    CHECK(shown_entries[81] == "Ryan Dunson");
-    CHECK(shown_entries[82] == "Killer_Whale");
-    CHECK(shown_entries[83] == "ChrisInVA26");
-    CHECK(shown_entries[84] == "2DMP3");
-    CHECK(shown_entries[85] == "Anonymous");
-    CHECK(shown_entries[86] == "Iggy B.");
-    CHECK(shown_entries[87] == "Jeff Carlton");
-    CHECK(shown_entries[88] == "M. E.");
-    CHECK(shown_entries[89] == "Andrew S.");
+    CHECK(shown_entries[73] == "\"Fuzzy\"");
+    CHECK(shown_entries[73] == shown_entries[0]);
+    CHECK(shown_entries[74] == "Debbie");
+    CHECK(shown_entries[75] == "David Rioux");
+    CHECK(shown_entries[76] == "DaGr");
+    CHECK(shown_entries[77] == "Mike Manfredi");
+    CHECK(shown_entries[78] == "M. James");
+    CHECK(shown_entries[79] == "Tony Dip");
+    CHECK(shown_entries[80] == "DebugDave");
+    CHECK(shown_entries[81] == "BMay.first");
+    CHECK(shown_entries[82] == "Kenny B.");
+    CHECK(shown_entries[83] == "Ryan Dunson");
+    CHECK(shown_entries[84] == "Killer_Whale");
+    CHECK(shown_entries[85] == "ChrisInVA26");
+    CHECK(shown_entries[86] == "2DMP3");
+    CHECK(shown_entries[87] == "Anonymous");
+    CHECK(shown_entries[88] == "Iggy B.");
+    CHECK(shown_entries[89] == "Jeff Carlton");
+    CHECK(shown_entries[90] == "M. E.");
+    CHECK(shown_entries[91] == "Andrew S.");
     CHECK(shown_entries.back() == "Andrew S.");
     CHECK(shown_entries[6] == "Mike Beasley");
     CHECK(shown_entries[7] == "Christian Inci");
@@ -999,7 +1004,7 @@ void test_window_layout() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
+          "GuessEye, WhiteWave, \"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
 
     const int content_h = names->wrapped_content_height();
     const int view_h = names->get_allocated_height();

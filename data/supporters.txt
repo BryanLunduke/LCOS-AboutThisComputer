@@ -82,6 +82,8 @@ WhiteWave
 
 LCOS 1.1 Supporters
 
+"Fuzzy"
+Debbie
 David Rioux
 DaGr
 Mike Manfredi

@@ -1670,6 +1670,8 @@ std::vector<std::string> builtin_supporter_entries() {
       "Anton Schenker",
       "GuessEye",
       "WhiteWave",
+      "\"Fuzzy\"",
+      "Debbie",
       "David Rioux",
       "DaGr",
       "Mike Manfredi",
