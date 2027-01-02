@@ -732,6 +732,9 @@ void test_window_layout() {
   // Monson, b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby
   // Roth, wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton
   // Schenker, GuessEye, WhiteWave.
+  // LCOS 1.1 Supporters: "Fuzzy", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave,
+  // BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3,
+  // Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.
   // Since Richard Mead the list wraps past six lines, so the names roll up
   // like movie credits through the six-line area 0.9.6-3 had, inside the
   // same 520×360 window.
@@ -821,6 +824,25 @@ void test_window_layout() {
         "Anton Schenker",
         "GuessEye",
         "WhiteWave",
+        "\"Fuzzy\"",
+        "Debbie",
+        "David Rioux",
+        "DaGr",
+        "Mike Manfredi",
+        "M. James",
+        "Tony Dip",
+        "DebugDave",
+        "BMay.first",
+        "Kenny B.",
+        "Ryan Dunson",
+        "Killer_Whale",
+        "ChrisInVA26",
+        "2DMP3",
+        "Anonymous",
+        "Iggy B.",
+        "Jeff Carlton",
+        "M. E.",
+        "Andrew S.",
     };
     std::vector<std::string> shown_entries;
     // The drawn text has heading lines and blank lines around the names.
@@ -837,13 +859,15 @@ void test_window_layout() {
         }
       }
       lines.push_back(line);
-      CHECK(lines.size() == 5);
-      if (lines.size() == 5) {
+      CHECK(lines.size() == 7);
+      if (lines.size() == 7) {
         CHECK(lines[0] == "LCOS 1.0 Supporters");
         CHECK(lines[1].empty());
         CHECK(!lines[2].empty() && !lundukeabout::is_supporter_heading(lines[2]));
         CHECK(lines[3].empty());
         CHECK(lines[4] == "LCOS 1.1 Supporters");
+        CHECK(lines[5].empty());
+        CHECK(lines[6] == "\"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
       }
       CHECK(shown == lundukeabout::builtin_supporters_display());
     }
@@ -863,73 +887,94 @@ void test_window_layout() {
       }
       shown_entries.push_back(current);
     }
-    constexpr std::size_t kCount = 73;
+    constexpr std::size_t kCount = 92;
     CHECK(shown_entries.size() == kCount);
     CHECK(shown_entries.size() >= 3);
     CHECK(shown_entries[0] == "\"Fuzzy\"");
     CHECK(shown_entries[1] == "Debbie");
     CHECK(shown_entries[2] == "Jon Darrow");
     CHECK(shown_entries[3] == "Steve Rockefeller");
-    CHECK(shown_entries[shown_entries.size() - 60] == "pondo_hound");
-    CHECK(shown_entries[shown_entries.size() - 59] == "Bobby Hollingsworth");
-    CHECK(shown_entries[shown_entries.size() - 58] == "Otto R. Doll");
-    CHECK(shown_entries[shown_entries.size() - 57] == "RussWill");
-    CHECK(shown_entries[shown_entries.size() - 56] == "xhighj");
-    CHECK(shown_entries[shown_entries.size() - 55] == "R3");
-    CHECK(shown_entries[shown_entries.size() - 54] == "naterthegreater");
-    CHECK(shown_entries[shown_entries.size() - 53] == "Neil Stevens");
-    CHECK(shown_entries[shown_entries.size() - 52] == "Fischer");
-    CHECK(shown_entries[shown_entries.size() - 51] == "cowprint");
-    CHECK(shown_entries[shown_entries.size() - 50] == "KekPriestess of Kekistan");
-    CHECK(shown_entries[shown_entries.size() - 49] == "john-okeefe");
-    CHECK(shown_entries[shown_entries.size() - 48] == "Brian Woodruff");
-    CHECK(shown_entries[shown_entries.size() - 47] == "Richard Mead");
-    CHECK(shown_entries[shown_entries.size() - 46] == "Simon the Floppy Disk Whisperer");
-    CHECK(shown_entries[shown_entries.size() - 45] == "Danzo & Delzo");
-    CHECK(shown_entries[shown_entries.size() - 44] == "Lurksmore");
-    CHECK(shown_entries[shown_entries.size() - 43] == "MacroPheliac");
-    CHECK(shown_entries[shown_entries.size() - 42] == "ClarkP57");
-    CHECK(shown_entries[shown_entries.size() - 41] == "deano186");
-    CHECK(shown_entries[shown_entries.size() - 40] == "Johnnydollar2");
-    CHECK(shown_entries[shown_entries.size() - 39] == "CTG");
-    CHECK(shown_entries[shown_entries.size() - 38] == "local_Dave");
-    CHECK(shown_entries[shown_entries.size() - 37] == "Mikkel Meinike");
-    CHECK(shown_entries[shown_entries.size() - 36] == "SkibidiOhio67");
-    CHECK(shown_entries[shown_entries.size() - 35] == "Darko Kernytsky");
-    CHECK(shown_entries[shown_entries.size() - 34] == "Dstahlback");
-    CHECK(shown_entries[shown_entries.size() - 33] == "Brad Lavis");
-    CHECK(shown_entries[shown_entries.size() - 32] == "William Nichols II");
-    CHECK(shown_entries[shown_entries.size() - 31] == "Juan M/Oldplay");
-    CHECK(shown_entries[shown_entries.size() - 30] == "cckaiser");
-    CHECK(shown_entries[shown_entries.size() - 29] == "Erik Blaire");
-    CHECK(shown_entries[shown_entries.size() - 28] == "The Jake");
-    CHECK(shown_entries[shown_entries.size() - 27] == "Ray Trautman");
-    CHECK(shown_entries[shown_entries.size() - 26] == "Logan R.");
-    CHECK(shown_entries[shown_entries.size() - 25] == "Spencer Siemer");
-    CHECK(shown_entries[shown_entries.size() - 24] == "Randall McPherson");
-    CHECK(shown_entries[shown_entries.size() - 23] == "Phil Allen");
-    CHECK(shown_entries[shown_entries.size() - 22] == "Doug Devine");
-    CHECK(shown_entries[shown_entries.size() - 21] == "Greg Saltis");
-    CHECK(shown_entries[shown_entries.size() - 20] == "Chuck&Rose");
-    CHECK(shown_entries[shown_entries.size() - 19] == "Tony Dip");
-    CHECK(shown_entries[shown_entries.size() - 18] == "Leslie K Skidmore II");
-    CHECK(shown_entries[shown_entries.size() - 17] == "Oddbrother");
-    CHECK(shown_entries[shown_entries.size() - 16] == "Friedrich H. Boettger");
-    CHECK(shown_entries[shown_entries.size() - 15] == "Peter K Evans");
-    CHECK(shown_entries[shown_entries.size() - 14] == "Eric R Monson");
-    CHECK(shown_entries[shown_entries.size() - 13] == "b1tpunk");
-    CHECK(shown_entries[shown_entries.size() - 12] == "K. Gibson");
-    CHECK(shown_entries[shown_entries.size() - 11] == "David Hover");
-    CHECK(shown_entries[shown_entries.size() - 10] == "RWDraper");
-    CHECK(shown_entries[shown_entries.size() - 9] == "Jason T");
-    CHECK(shown_entries[shown_entries.size() - 8] == "Shelby Roth");
-    CHECK(shown_entries[shown_entries.size() - 7] == "wlp3");
-    CHECK(shown_entries[shown_entries.size() - 6] == "Alexander Akilov");
-    CHECK(shown_entries[shown_entries.size() - 5] == "Shaunn Ersch");
-    CHECK(shown_entries[shown_entries.size() - 4] == "Roger Austin");
-    CHECK(shown_entries[shown_entries.size() - 3] == "Anton Schenker");
-    CHECK(shown_entries[shown_entries.size() - 2] == "GuessEye");
-    CHECK(shown_entries.back() == "WhiteWave");
+    CHECK(shown_entries[13] == "pondo_hound");
+    CHECK(shown_entries[14] == "Bobby Hollingsworth");
+    CHECK(shown_entries[15] == "Otto R. Doll");
+    CHECK(shown_entries[16] == "RussWill");
+    CHECK(shown_entries[17] == "xhighj");
+    CHECK(shown_entries[18] == "R3");
+    CHECK(shown_entries[19] == "naterthegreater");
+    CHECK(shown_entries[20] == "Neil Stevens");
+    CHECK(shown_entries[21] == "Fischer");
+    CHECK(shown_entries[22] == "cowprint");
+    CHECK(shown_entries[23] == "KekPriestess of Kekistan");
+    CHECK(shown_entries[24] == "john-okeefe");
+    CHECK(shown_entries[25] == "Brian Woodruff");
+    CHECK(shown_entries[26] == "Richard Mead");
+    CHECK(shown_entries[27] == "Simon the Floppy Disk Whisperer");
+    CHECK(shown_entries[28] == "Danzo & Delzo");
+    CHECK(shown_entries[29] == "Lurksmore");
+    CHECK(shown_entries[30] == "MacroPheliac");
+    CHECK(shown_entries[31] == "ClarkP57");
+    CHECK(shown_entries[32] == "deano186");
+    CHECK(shown_entries[33] == "Johnnydollar2");
+    CHECK(shown_entries[34] == "CTG");
+    CHECK(shown_entries[35] == "local_Dave");
+    CHECK(shown_entries[36] == "Mikkel Meinike");
+    CHECK(shown_entries[37] == "SkibidiOhio67");
+    CHECK(shown_entries[38] == "Darko Kernytsky");
+    CHECK(shown_entries[39] == "Dstahlback");
+    CHECK(shown_entries[40] == "Brad Lavis");
+    CHECK(shown_entries[41] == "William Nichols II");
+    CHECK(shown_entries[42] == "Juan M/Oldplay");
+    CHECK(shown_entries[43] == "cckaiser");
+    CHECK(shown_entries[44] == "Erik Blaire");
+    CHECK(shown_entries[45] == "The Jake");
+    CHECK(shown_entries[46] == "Ray Trautman");
+    CHECK(shown_entries[47] == "Logan R.");
+    CHECK(shown_entries[48] == "Spencer Siemer");
+    CHECK(shown_entries[49] == "Randall McPherson");
+    CHECK(shown_entries[50] == "Phil Allen");
+    CHECK(shown_entries[51] == "Doug Devine");
+    CHECK(shown_entries[52] == "Greg Saltis");
+    CHECK(shown_entries[53] == "Chuck&Rose");
+    CHECK(shown_entries[54] == "Tony Dip");
+    CHECK(shown_entries[55] == "Leslie K Skidmore II");
+    CHECK(shown_entries[56] == "Oddbrother");
+    CHECK(shown_entries[57] == "Friedrich H. Boettger");
+    CHECK(shown_entries[58] == "Peter K Evans");
+    CHECK(shown_entries[59] == "Eric R Monson");
+    CHECK(shown_entries[60] == "b1tpunk");
+    CHECK(shown_entries[61] == "K. Gibson");
+    CHECK(shown_entries[62] == "David Hover");
+    CHECK(shown_entries[63] == "RWDraper");
+    CHECK(shown_entries[64] == "Jason T");
+    CHECK(shown_entries[65] == "Shelby Roth");
+    CHECK(shown_entries[66] == "wlp3");
+    CHECK(shown_entries[67] == "Alexander Akilov");
+    CHECK(shown_entries[68] == "Shaunn Ersch");
+    CHECK(shown_entries[69] == "Roger Austin");
+    CHECK(shown_entries[70] == "Anton Schenker");
+    CHECK(shown_entries[71] == "GuessEye");
+    CHECK(shown_entries[72] == "WhiteWave");
+    CHECK(shown_entries[73] == "\"Fuzzy\"");
+    CHECK(shown_entries[73] == shown_entries[0]);
+    CHECK(shown_entries[74] == "Debbie");
+    CHECK(shown_entries[75] == "David Rioux");
+    CHECK(shown_entries[76] == "DaGr");
+    CHECK(shown_entries[77] == "Mike Manfredi");
+    CHECK(shown_entries[78] == "M. James");
+    CHECK(shown_entries[79] == "Tony Dip");
+    CHECK(shown_entries[80] == "DebugDave");
+    CHECK(shown_entries[81] == "BMay.first");
+    CHECK(shown_entries[82] == "Kenny B.");
+    CHECK(shown_entries[83] == "Ryan Dunson");
+    CHECK(shown_entries[84] == "Killer_Whale");
+    CHECK(shown_entries[85] == "ChrisInVA26");
+    CHECK(shown_entries[86] == "2DMP3");
+    CHECK(shown_entries[87] == "Anonymous");
+    CHECK(shown_entries[88] == "Iggy B.");
+    CHECK(shown_entries[89] == "Jeff Carlton");
+    CHECK(shown_entries[90] == "M. E.");
+    CHECK(shown_entries[91] == "Andrew S.");
+    CHECK(shown_entries.back() == "Andrew S.");
     CHECK(shown_entries[6] == "Mike Beasley");
     CHECK(shown_entries[7] == "Christian Inci");
     CHECK(shown_entries[8] == "Jack Beckman");
@@ -959,7 +1004,7 @@ void test_window_layout() {
           "Oddbrother, Friedrich H. Boettger, Peter K Evans, Eric R Monson, "
           "b1tpunk, K. Gibson, David Hover, RWDraper, Jason T, Shelby Roth, "
           "wlp3, Alexander Akilov, Shaunn Ersch, Roger Austin, Anton Schenker, "
-          "GuessEye, WhiteWave");
+          "GuessEye, WhiteWave, \"Fuzzy\", Debbie, David Rioux, DaGr, Mike Manfredi, M. James, Tony Dip, DebugDave, BMay.first, Kenny B., Ryan Dunson, Killer_Whale, ChrisInVA26, 2DMP3, Anonymous, Iggy B., Jeff Carlton, M. E., Andrew S.");
 
     const int content_h = names->wrapped_content_height();
     const int view_h = names->get_allocated_height();

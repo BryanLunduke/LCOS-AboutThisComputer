@@ -1670,6 +1670,25 @@ std::vector<std::string> builtin_supporter_entries() {
       "Anton Schenker",
       "GuessEye",
       "WhiteWave",
+      "\"Fuzzy\"",
+      "Debbie",
+      "David Rioux",
+      "DaGr",
+      "Mike Manfredi",
+      "M. James",
+      "Tony Dip",
+      "DebugDave",
+      "BMay.first",
+      "Kenny B.",
+      "Ryan Dunson",
+      "Killer_Whale",
+      "ChrisInVA26",
+      "2DMP3",
+      "Anonymous",
+      "Iggy B.",
+      "Jeff Carlton",
+      "M. E.",
+      "Andrew S.",
   };
 }
 
@@ -1851,13 +1870,20 @@ std::string builtin_supporters_display() {
   std::string file =
       "LCOS 1.0 Supporters\n"
       "\n";
-  for (const std::string& name : builtin_supporter_entries()) {
-    file += name;
+  // The first 73 built-in entries are the LCOS 1.0 supporters (ending with
+  // WhiteWave); every entry after them is an LCOS 1.1 supporter.
+  constexpr std::size_t kLcos10Count = 73;
+  const std::vector<std::string> entries = builtin_supporter_entries();
+  for (std::size_t i = 0; i < entries.size(); ++i) {
+    if (i == kLcos10Count) {
+      file +=
+          "\n"
+          "LCOS 1.1 Supporters\n"
+          "\n";
+    }
+    file += entries[i];
     file += '\n';
   }
-  file +=
-      "\n"
-      "LCOS 1.1 Supporters\n";
   std::istringstream in(file);
   return format_supporters_display(in);
 }
