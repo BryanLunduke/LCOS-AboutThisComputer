@@ -1685,6 +1685,8 @@ std::vector<std::string> builtin_supporter_entries() {
       "Anonymous",
       "Iggy B.",
       "Jeff Carlton",
+      "M. E.",
+      "Andrew S.",
   };
 }
 
